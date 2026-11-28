@@ -1,6 +1,6 @@
 # 🧙‍♂️ Blood on the Clocktower — Pocket Grimoire
 
-[![Staging](https://img.shields.io/badge/Demo-Staging%20(v0.3.5)-10b981?style=for-the-badge&logo=githubpages&logoColor=white)](https://ivank-9.github.io/grimoire/)
+[![Staging](https://img.shields.io/badge/Demo-Staging%20(v0.3.6)-10b981?style=for-the-badge&logo=githubpages&logoColor=white)](https://ivank-9.github.io/grimoire/)
 [![Dev Build](https://img.shields.io/badge/Demo-Dev%20Preview-f59e0b?style=for-the-badge&logo=githubpages&logoColor=white)](https://ivank-9.github.io/grimoire/dev/)
 
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?logo=react&logoColor=black)](https://react.dev/)
@@ -20,7 +20,7 @@
 
 | Environment | Purpose | URL |
 |---|---|---|
-| **Staging (Stable)** | Official stable release candidate (`v0.3.5`) for live games | [https://ivank-9.github.io/grimoire/](https://ivank-9.github.io/grimoire/) |
+| **Staging (Stable)** | Official stable release candidate (`v0.3.6`) for live games | [https://ivank-9.github.io/grimoire/](https://ivank-9.github.io/grimoire/) |
 | **Dev (Preview)** | Continuous integration build tracking active branch | [https://ivank-9.github.io/grimoire/dev/](https://ivank-9.github.io/grimoire/dev/) |
 
 ---

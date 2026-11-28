@@ -54,6 +54,7 @@ export default function GamesView({
   onSetTravellerAlignment,
   onToggleReminder,
   handleAddSeat,
+  handleInsertSeat,
   handleAddTraveller,
   handleRemoveSeat,
   onShowToPlayer,
@@ -89,12 +90,15 @@ export default function GamesView({
   // Demon Bluffs Modal State
   const [showBluffsModal, setShowBluffsModal] = useState(false);
 
-  // Available good roles not in bag for demon bluffs
+  // Available good roles not in bag, not seated, and not drunk disguise for demon bluffs
+  const seatedTokens = useMemo(() => seats.map((s) => s.drawnToken).filter(Boolean), [seats]);
+
   const availableGoodRolesForBluffs = useMemo(() => {
+    const inPlayOrAssigned = new Set([...bagRoles, ...seatedTokens, drunkDisguise].filter(Boolean));
     return scriptRoles
       .map(getRoleInfo)
-      .filter((r) => r && (r.team === 'townsfolk' || r.team === 'outsider') && !bagRoles.includes(r.id));
-  }, [scriptRoles, bagRoles, getRoleInfo]);
+      .filter((r) => r && (r.team === 'townsfolk' || r.team === 'outsider') && !inPlayOrAssigned.has(r.id));
+  }, [scriptRoles, bagRoles, seatedTokens, drunkDisguise, getRoleInfo]);
 
   const handleAutoPickBluffs = () => {
     if (!availableGoodRolesForBluffs.length || !onSetDemonBluffs) return;
@@ -505,12 +509,12 @@ export default function GamesView({
                 </div>
               )}
 
-              {/* Demon Bluffs Banner */}
+              {/* Not In Play (Demon Bluffs) Banner */}
               <div className="bg-gradient-to-r from-red-950/40 to-zinc-900 border border-red-950/80 rounded-2xl p-3 mb-3 text-xs shadow-md">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 font-bold text-red-300">
                     <Sparkles className="w-4 h-4 text-rose-400" />
-                    <span>Demon Bluffs (3 not-in-play Good roles):</span>
+                    <span>Not In Play (Demon & Spy bluffs):</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     {availableGoodRolesForBluffs.length >= 3 && onSetDemonBluffs && (
@@ -571,8 +575,8 @@ export default function GamesView({
                         onClick={() => {
                           const bluffNames = demonBluffs.map((id) => getRoleInfo(id)?.name || id).join(' • ');
                           onShowToPlayer({
-                            title: 'DEMON BLUFFS',
-                            subtitle: 'These roles are NOT in play',
+                            title: 'NOT IN PLAY',
+                            subtitle: 'These characters are NOT in play',
                             description: bluffNames,
                             color: 'red',
                           });
@@ -609,6 +613,7 @@ export default function GamesView({
                 onSetTravellerAlignment={onSetTravellerAlignment}
                 onToggleReminder={onToggleReminder}
                 onAddSeat={handleAddSeat}
+                onInsertSeat={handleInsertSeat}
                 onAddTraveller={handleAddTraveller}
                 onRemoveSeat={handleRemoveSeat}
                 onShowToPlayer={onShowToPlayer}

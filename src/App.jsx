@@ -302,15 +302,36 @@ export default function App() {
     ]);
   };
 
+  const handleInsertSeat = (insertIndex, isTraveller = false) => {
+    updateSeats((prev) => {
+      const idx = Math.max(0, Math.min(insertIndex, prev.length));
+      const newSeat = {
+        seat: idx + 1,
+        name: '',
+        drawnToken: isTraveller ? 'gunslinger' : null,
+        isDrunk: false,
+        isTraveller: Boolean(isTraveller),
+        travellerAlignment: 'good',
+        reminders: [],
+        isDead: false,
+        hasGhostVote: true,
+      };
+      const copy = [...prev];
+      copy.splice(idx, 0, newSeat);
+      return copy.map((s, i) => ({ ...s, seat: i + 1 }));
+    });
+  };
+
   const handleRemoveSeat = (idx) => {
     updateSeats((prev) => prev.filter((_, i) => i !== idx).map((s, i) => ({ ...s, seat: i + 1 })));
   };
 
-  const handleDigitalDeal = () => {
-    if (bagRoles.length === 0) return;
+  const handleDigitalDeal = (overrideRoles) => {
+    const rolesToDeal = overrideRoles || bagRoles;
+    if (!rolesToDeal || rolesToDeal.length === 0) return;
 
     // 1. Shuffle bag roles (Fisher-Yates)
-    const shuffled = [...bagRoles];
+    const shuffled = [...rolesToDeal];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
@@ -325,22 +346,43 @@ export default function App() {
       }
     }
 
-    // 3. Update seats with randomized roles
+    // 3. Update seats with randomized roles, preserving Traveller positions in the circle
     updateSeats((prev) => {
-      const travellers = prev.filter((s) => s.isTraveller);
-      const nonTravellers = prev.filter((s) => !s.isTraveller);
-      const targetCount = shuffled.length;
-      const newNonTravellers = [];
+      let bagIdx = 0;
+      const result = prev.map((seat) => {
+        if (seat.isTraveller) {
+          // Travellers keep their physical seat position and role!
+          return seat;
+        }
+        if (bagIdx < shuffled.length) {
+          const role = shuffled[bagIdx++];
+          const isDrunk = role === 'drunk';
+          const token = isDrunk ? (activeDisguise || 'drunk') : role;
+          return {
+            ...seat,
+            drawnToken: token,
+            isDrunk,
+            reminders: [],
+            isDead: false,
+            hasGhostVote: true,
+          };
+        }
+        return {
+          ...seat,
+          drawnToken: null,
+          isDrunk: false,
+          reminders: [],
+        };
+      });
 
-      for (let i = 0; i < targetCount; i++) {
-        const existing = nonTravellers[i];
-        const role = shuffled[i];
+      // If more roles in bag than existing non-travellers, append new seats
+      while (bagIdx < shuffled.length) {
+        const role = shuffled[bagIdx++];
         const isDrunk = role === 'drunk';
         const token = isDrunk ? (activeDisguise || 'drunk') : role;
-
-        newNonTravellers.push({
-          seat: i + 1,
-          name: existing?.name || '',
+        result.push({
+          seat: result.length + 1,
+          name: '',
           drawnToken: token,
           isDrunk,
           isTraveller: false,
@@ -351,13 +393,8 @@ export default function App() {
         });
       }
 
-      // Re-number travellers after non-travellers
-      const renumberedTravellers = travellers.map((t, idx) => ({
-        ...t,
-        seat: targetCount + idx + 1,
-      }));
-
-      return [...newNonTravellers, ...renumberedTravellers];
+      // Re-number all seats sequentially
+      return result.map((s, idx) => ({ ...s, seat: idx + 1 }));
     });
 
     if (playerCount !== shuffled.length) {
@@ -805,6 +842,7 @@ export default function App() {
           onSetTravellerAlignment={handleSetTravellerAlignment}
           onToggleReminder={handleToggleReminder}
           handleAddSeat={handleAddSeat}
+          handleInsertSeat={handleInsertSeat}
           handleAddTraveller={handleAddTraveller}
           handleRemoveSeat={handleRemoveSeat}
           onShowToPlayer={(card) => setFullscreenCard(card)}

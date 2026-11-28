@@ -1,7 +1,7 @@
 // Global build-time constants injected by Vite via `define` in vite.config.js
 /* global __APP_VERSION__, __GIT_HASH__, __BUILD_TIME__ */
 
-export const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.3.5';
+export const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.3.6';
 export const GIT_HASH = typeof __GIT_HASH__ !== 'undefined' ? __GIT_HASH__ : 'dev';
 export const BUILD_TIME = typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : '';
 
@@ -14,6 +14,13 @@ export const GITHUB_COMMIT_URL =
     : `${GITHUB_REPO}/commits/development`;
 
 export const RELEASE_HIGHLIGHTS = [
+  'v0.3.6: Mobile Dynamic Font Scaling (Washerwoman & long character names fit cleanly on 360-390px viewports without clipping)',
+  'v0.3.6: Canonical Bluffs Wording: Updated title to official rulebook "THESE CHARACTERS ARE NOT IN PLAY" (safe for Lunatic & Legion)',
+  'v0.3.6: Strict Bluff Pool: Fixed bluff randomization to exclude all seated table roles, bag roles, and Drunk disguise',
+  'v0.3.6: Show Token with Description: Added toggle to display full character ability text on token flashcard',
+  'v0.3.6: Clean Token Subtext: Removed unhelpful/leaking script edition descriptor from token flashcard',
+  'v0.3.6: Flexible Travellers: Added ability to insert a Traveller or seat at any position between players in the circle',
+  'v0.3.6: Digital Deal Sync: Random deal now preserves existing Travellers at their respective seat indices',
   'v0.3.5: Mobile-First UI/UX Refactoring & Visual De-cluttering',
   'v0.3.5: Lucide-React SVG icon migration (clean monochrome icons, zero system emojis in UI controls)',
   'v0.3.5: Strict 60-30-10 color hierarchy (amber reserved for single primary forward CTA, calm zinc surfaces for tabs & filters)',

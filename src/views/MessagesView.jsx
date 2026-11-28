@@ -10,6 +10,15 @@ export function BigTextModal({ message, onClose }) {
   if (!message) return null;
 
   const theme = COLOR_THEMES[message.color] || COLOR_THEMES.zinc;
+  const textLen = message.text?.length || 0;
+  const fontClass =
+    textLen > 25
+      ? 'text-2xl sm:text-4xl md:text-5xl'
+      : textLen > 15
+      ? 'text-3xl sm:text-5xl md:text-6xl'
+      : textLen > 9
+      ? 'text-4xl sm:text-6xl md:text-7xl'
+      : 'text-5xl sm:text-7xl md:text-8xl';
 
   return (
     <div
@@ -31,30 +40,32 @@ export function BigTextModal({ message, onClose }) {
       </div>
 
       {/* Main Massive Content */}
-      <div className="flex-1 flex flex-col items-center justify-center text-center max-w-3xl mx-auto w-full px-2 space-y-6">
+      <div className="flex-1 flex flex-col items-center justify-center text-center max-w-3xl mx-auto w-full px-2 space-y-5">
         {message.icon && (
-          <div className="text-7xl sm:text-9xl drop-shadow-2xl animate-scaleUp">
+          <div className="text-6xl sm:text-8xl drop-shadow-2xl animate-scaleUp">
             {message.icon}
           </div>
         )}
 
-        <div className="space-y-3">
+        <div className="space-y-3 w-full">
           <h1
-            className={`font-black uppercase tracking-tight leading-none text-center drop-shadow-md ${theme.text} ${
-              message.text.length > 25
-                ? 'text-3xl sm:text-5xl md:text-6xl'
-                : message.text.length > 12
-                ? 'text-4xl sm:text-6xl md:text-7xl'
-                : 'text-6xl sm:text-8xl md:text-9xl'
-            }`}
+            className={`font-black uppercase tracking-tight leading-none text-center drop-shadow-md break-words max-w-full px-2 ${theme.text} ${fontClass}`}
           >
             {message.text}
           </h1>
 
           {message.subtext && (
-            <p className="text-base sm:text-2xl text-zinc-300 font-medium max-w-xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-xl text-zinc-300 font-medium max-w-xl mx-auto leading-relaxed">
               {message.subtext}
             </p>
+          )}
+
+          {message.description && (
+            <div className="mt-4 bg-zinc-950/85 border border-zinc-700/80 rounded-2xl p-4 max-w-xl mx-auto shadow-xl text-left sm:text-center">
+              <p className="text-xs sm:text-base text-zinc-200 font-medium leading-relaxed italic">
+                "{message.description}"
+              </p>
+            </div>
           )}
         </div>
       </div>
@@ -85,6 +96,7 @@ export default function MessagesView({
   // Role Token in Big Text
   const [selectedRoleToken, setSelectedRoleToken] = useState('');
   const [roleCustomAction, setRoleCustomAction] = useState('You learn this character');
+  const [showRoleDescription, setShowRoleDescription] = useState(true);
 
   // Active Fullscreen Big Text modal
   const [activeBigText, setActiveBigText] = useState(null);
@@ -152,7 +164,8 @@ export default function MessagesView({
           : roleObj.team === 'traveller'
           ? 'purple'
           : 'blue',
-      subtext: roleCustomAction ? `${roleCustomAction} (${roleObj.editionLabel || 'Official'})` : '',
+      subtext: roleCustomAction ? roleCustomAction : '',
+      description: showRoleDescription ? roleObj.ability : undefined,
     });
   };
 
@@ -301,11 +314,24 @@ export default function MessagesView({
           <button
             onClick={handleShowRoleToken}
             disabled={!selectedRoleToken}
-            className="px-4 py-2 bg-zinc-800 hover:bg-zinc-750 text-amber-300 hover:text-amber-200 border border-zinc-700 rounded-xl text-xs font-bold transition-all disabled:opacity-40 flex items-center justify-center gap-1.5 shadow-sm active:scale-95"
+            className="px-4 py-2 bg-zinc-800 hover:bg-zinc-750 text-amber-300 hover:text-amber-200 border border-zinc-700 rounded-xl text-xs font-bold transition-all disabled:opacity-40 flex items-center justify-center gap-1.5 shadow-sm active:scale-95 cursor-pointer"
           >
             <span>Show Role Token</span>
             <span>👁️</span>
           </button>
+        </div>
+
+        {/* Toggle description checkbox */}
+        <div className="flex items-center gap-2 pt-0.5">
+          <label className="flex items-center gap-2 text-[11px] text-zinc-400 hover:text-zinc-200 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={showRoleDescription}
+              onChange={(e) => setShowRoleDescription(e.target.checked)}
+              className="rounded border-zinc-700 bg-zinc-950 text-amber-500 focus:ring-0 w-3.5 h-3.5"
+            />
+            <span>Include character ability description on token display</span>
+          </label>
         </div>
       </div>
 

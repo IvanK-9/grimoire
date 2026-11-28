@@ -36,6 +36,15 @@ export function FullscreenFlashcard({ card, onClose }) {
   };
 
   const styleClass = colorStyles[card.color || card.team] || colorStyles.amber;
+  const titleLen = card.title?.length || 0;
+  const titleFontSize =
+    titleLen > 25
+      ? 'text-2xl sm:text-4xl md:text-5xl'
+      : titleLen > 15
+      ? 'text-3xl sm:text-5xl md:text-6xl'
+      : titleLen > 9
+      ? 'text-4xl sm:text-6xl md:text-7xl'
+      : 'text-5xl sm:text-7xl md:text-8xl';
 
   return (
     <div
@@ -62,7 +71,7 @@ export function FullscreenFlashcard({ card, onClose }) {
         </div>
       )}
 
-      <h1 className={`text-5xl sm:text-7xl md:text-8xl font-black tracking-wide leading-tight max-w-3xl ${styleClass}`}>
+      <h1 className={`${titleFontSize} font-black tracking-wide leading-tight max-w-3xl break-words px-2 ${styleClass}`}>
         {card.title}
       </h1>
 
@@ -122,15 +131,15 @@ export default function NightFlashcards({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 font-bold text-red-300 text-xs">
               <span className="text-base">🃏</span>
-              <span>Demon Bluffs (3 Out-of-play Good Roles)</span>
+              <span>Not-In-Play Roles (Demon & Spy bluffs)</span>
             </div>
             <button
               type="button"
               onClick={() => {
                 const bluffNames = demonBluffs.map((id) => getRoleInfo(id)?.name || id).join(' • ');
                 onShowCard({
-                  title: 'DEMON BLUFFS',
-                  subtitle: 'These roles are NOT in play',
+                  title: 'NOT IN PLAY',
+                  subtitle: 'These characters are NOT in play',
                   description: bluffNames,
                   color: 'red',
                 });
@@ -151,7 +160,7 @@ export default function NightFlashcards({
                   onClick={() =>
                     onShowCard({
                       title: r.name,
-                      subtitle: 'Demon Bluff (Not in Play)',
+                      subtitle: 'Not In Play',
                       icon: r.icon,
                       description: r.ability,
                       teamLabel: r.team,

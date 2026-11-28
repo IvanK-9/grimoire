@@ -22,6 +22,7 @@ export default function GrimoireCircle({
   onSetTravellerAlignment,
   onToggleReminder,
   onAddSeat,
+  onInsertSeat,
   onAddTraveller,
   onRemoveSeat,
   onShowToPlayer,
@@ -795,12 +796,36 @@ export default function GrimoireCircle({
               <span>{selectedSeat.isDead ? '❤️ Revive Player' : '💀 Mark Dead'}</span>
             </button>
 
+            {/* Insert Seat / Traveller adjacent to this seat */}
+            <div className="grid grid-cols-2 gap-2 pt-1 border-t border-zinc-800/80">
+              <button
+                type="button"
+                onClick={() => {
+                  if (onInsertSeat) onInsertSeat(selectedSeatIdx + 1, false);
+                }}
+                className="py-1.5 px-2 text-[11px] font-semibold text-zinc-300 hover:text-white bg-zinc-800 hover:bg-zinc-750 border border-zinc-700 rounded-xl flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                title="Insert an empty regular player seat right after this player"
+              >
+                <span>+ Seat next</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (onInsertSeat) onInsertSeat(selectedSeatIdx + 1, true);
+                }}
+                className="py-1.5 px-2 text-[11px] font-semibold text-purple-300 hover:text-purple-200 bg-purple-950/40 hover:bg-purple-900/50 border border-purple-700/50 rounded-xl flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                title="Insert a Traveller player right after this player"
+              >
+                <span>🧳 + Traveller</span>
+              </button>
+            </div>
+
             <button
               onClick={() => {
                 onRemoveSeat(selectedSeatIdx);
                 setSelectedSeatIdx(null);
               }}
-              className="py-2 text-[11px] text-rose-400 hover:text-rose-300 border border-rose-900/40 rounded-xl hover:bg-rose-950/20"
+              className="py-2 text-[11px] text-rose-400 hover:text-rose-300 border border-rose-900/40 rounded-xl hover:bg-rose-950/20 cursor-pointer"
             >
               Remove Seat #{selectedSeat.seat}
             </button>
