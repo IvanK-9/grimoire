@@ -20,6 +20,7 @@ One decision per file: `NNNN-short-name.md`. See [ADR 0001](0001-record-decision
 | [0010](0010-canonical-reminders-and-all-travellers.md) | Canonical Role Reminders for Storyteller and Spy, and Cross-Script Travellers | Accepted |
 | [0011](0011-digital-deal-and-offscript-roles.md) | Digital Deal Randomiser and Off-Script Character Assignments | Accepted |
 | [0012](0012-mobile-first-ui-ux-refactor.md) | Mobile-First UI/UX Refactoring, Lucide Monochrome Icons, and 60-30-10 Color Hierarchy | Accepted |
+| [0013](0013-mobile-typography-bluff-isolation-and-seat-insertion.md) | Mobile Dynamic Typography Scaling, Canonical Bluff Isolation Sets, and Polar Seat Insertion | Accepted |
 
 ## Template
 

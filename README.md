@@ -8,11 +8,13 @@
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v4.0-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![PWA Offline](https://img.shields.io/badge/PWA-Offline--First-5A0FC8?logo=pwa&logoColor=white)](https://web.dev/progressive-web-apps/)
 [![Oxlint](https://img.shields.io/badge/oxlint-0_warnings_0_errors-10b981?logo=oxc&logoColor=white)](https://oxc.rs/)
-[![ADRs](https://img.shields.io/badge/ADRs-12_Recorded-3b82f6)](docs/decisions/README.md)
+[![ADRs](https://img.shields.io/badge/ADRs-13_Recorded-3b82f6)](docs/decisions/README.md)
+[![Case Study](https://img.shields.io/badge/Case_Study-Engineering_Deep_Dive-ff5722?logo=readme&logoColor=white)](docs/case_study.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **A high-performance, offline-first Progressive Web App (PWA) crafted as an in-person physical companion tool for Storytellers running *Blood on the Clocktower*.**  
-> Engineered for dark, noisy pub environments and mobile single-hand thumb navigation. Validated and playtested in live in-person games in Stockholm.
+> Engineered for dark, noisy pub environments and mobile single-hand thumb navigation. Validated and playtested in live in-person games in Stockholm.  
+> 📖 **Read the Full Engineering Story:** [From Cardboard to PWA: Engineering Case Study](docs/case_study.md)
 
 ---
 
@@ -130,6 +132,7 @@ All major architectural and product decisions are tracked as formal ADRs in [`do
 | **0010** | [Canonical Reminders & Travellers](docs/decisions/0010-canonical-reminders-and-all-travellers.md) | `Accepted` | Canonical reminder token catalog and cross-script Travellers support. |
 | **0011** | [Digital Deal & Off-Script Roles](docs/decisions/0011-digital-deal-and-offscript-roles.md) | `Accepted` | Digital deal randomizer and dynamic off-script role allocation. |
 | **0012** | [Mobile-First UI/UX Refactoring](docs/decisions/0012-mobile-first-ui-ux-refactor.md) | `Accepted` | 60-30-10 color hierarchy, Lucide monochrome SVGs, mobile safe-area insets. |
+| **0013** | [Mobile Typography, Bluffs & Seat Insertion](docs/decisions/0013-mobile-typography-bluff-isolation-and-seat-insertion.md) | `Accepted` | Dynamic typography scaling, canonical out-of-play bluffs, polar seat insertion. |
 
 ---
 
@@ -152,7 +155,8 @@ All major architectural and product decisions are tracked as formal ADRs in [`do
 ```text
 grimoire/
 ├── docs/                      # Architectural and product documentation
-│   ├── decisions/             # 12 Architecture Decision Records (ADRs)
+│   ├── case_study.md          # 📊 Full Engineering Deep-Dive Case Study
+│   ├── decisions/             # 13 Architecture Decision Records (ADRs)
 │   ├── domain/                # Game rules, mechanics, and terminology specifications
 │   ├── requirements/          # Functional and non-functional requirements
 │   ├── ux/                    # UI flows, screen blueprints, and UX guidelines
