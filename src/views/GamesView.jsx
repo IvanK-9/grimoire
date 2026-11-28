@@ -346,10 +346,10 @@ export default function GamesView({
                   <button
                     type="button"
                     onClick={() => {
-                      onDigitalDeal();
-                      setCurrentLiveTab('circle');
+                      if (onDigitalDeal) onDigitalDeal();
+                      setLiveTab('circle');
                     }}
-                    className="shrink-0 bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold px-3 py-2 rounded-xl shadow-md transition-all active:scale-95 flex items-center gap-1.5"
+                    className="shrink-0 bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold px-3 py-2 rounded-xl shadow-md transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Deal to Table</span>
                     <span>➔</span>
